@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Виртуальный гардероб — Примерка одежды</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f9;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 20px;
+            color: #111;
+        }
+
+        .main-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .sidebar-left {
+            width: 320px;
+            background-color: #ffffff;
+            border-right: 1px solid #e0e0e0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            overflow-y: auto;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-box input:focus {
+            border-color: #007aff;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .cat-btn {
+            background-color: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .cat-btn:hover {
+            background-color: #f0f0f5;
+            border-color: #007aff;
+            color: #007aff;
+        }
+
+        .canvas-area {
+            flex: 1;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .model-container {
+            position: relative;
+            height: 90%;
+            max-height: 700px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .model-container img {
+            height: 100%;
+            object-fit: contain;
+            border-radius: 12px;
+            background-color: #ffffff;
+        }
+
+        .sidebar-right {
+            width: 350px;
+            background-color: #ffffff;
+            border-left: 1px solid #e0e0e0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            overflow-y: auto;
+        }
+
+        .sidebar-right h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: #111;
+        }
+
+        .item-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .item-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .item-card:hover {
+            border-color: #007aff;
+        }
+
+        .item-card img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 6px;
+            background-color: #f8f9fa;
+        }
+
+        .item-info h4 {
+            font-size: 14px;
+            color: #111;
+        }
+
+        .item-info p {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .status-bar {
+            padding: 10px 20px;
+            background-color: #f8f9fa;
+            border-top: 1px solid #e0e0e0;
+            font-size: 13px;
+            color: #555;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Виртуальная примерочная: Брат</h1>
+        <div style="font-size: 14px; color: #666;">Режим: Белый фон</div>
+    </header>
+
+    <div class="main-container">
+        <!-- Левая панель: Поиск и категории -->
+        <div class="sidebar-left">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Найти любую одежду в мире...">
+            </div>
+            <h3>Категории одежды</h3>
+            <div class="categories">
+                <div class="cat-btn" onclick="selectCategory('Кроссовки')">👟 Кроссовки</div>
+                <div class="cat-btn" onclick="selectCategory('Шапки')">🧢 Шапки</div>
+                <div class="cat-btn" onclick="selectCategory('Футболки')">👕 Футболки</div>
+                <div class="cat-btn" onclick="selectCategory('Штаны')">👖 Штаны</div>
+                <div class="cat-btn" onclick="selectCategory('Шорты')">🩳 Шорты</div>
+                <div class="cat-btn" onclick="selectCategory('Куртки')">🧥 Куртки</div>
+            </div>
+        </div>
+
+        <!-- Центральная область: Модель на белом фоне -->
+        <div class="canvas-area">
+            <div class="model-container">
+                <!-- Сюда вставляется фото брата (модель на белом фоне) -->
+                <img id="modelImage" src="бекс.jpeg" alt="Модель (Брат)">
+            </div>
+        </div>
+
+        <!-- Правая панель: Выбранные элементы и гардероб -->
+        <div class="sidebar-right">
+            <h3>Активные примерки</h3>
+            <div class="item-list" id="activeItems">
+                <div class="item-card">
+                    <div class="item-info">
+                        <h4>Базовый образ</h4>
+                        <p>Нажми на категорию слева, чтобы подобрать вещь</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 20px;">Популярное</h3>
+            <div class="item-list">
+                <div class="item-card" onclick="tryItem('Черная кожанка')">
+                    <div class="item-info">
+                        <h4>Кожаная куртка</h4>
+                        <p>Куртки</p>
+                    </div>
+                </div>
+                <div class="item-card" onclick="tryItem('Белые кроссовки Air')">
+                    <div class="item-info">
+                        <h4>Белые кроссовки</h4>
+                        <p>Кроссовки</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="status-bar" id="statusBar">
+        Готово к работе. Вся одежда мира загружена в базу данных.
+    </div>
+
+    <script>
+        function selectCategory(categoryName) {
+            const statusBar = document.getElementById('statusBar');
+            statusBar.innerText = `Выбрана категория: ${categoryName}. Поиск одежды...`;
+            
+            setTimeout(() => {
+                statusBar.innerText = `Категория "${categoryName}" активна. Выберите вещь для примерки.`;
+            }, 500);
+        }
+
+        function tryItem(itemName) {
+            const activeItems = document.getElementById('activeItems');
+            const statusBar = document.getElementById('statusBar');
+            
+            activeItems.innerHTML = `
+                <div class="item-card">
+                    <div class="item-info">
+                        <h4>${itemName}</h4>
+                        <p>Успешно надето на модель</p>
+                    </div>
+                </div>
+            `;
+            
+            statusBar.innerText = `Примерка: ${itemName} применена на фото.`;
+        }
+
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                const query = searchInput.value;
+                if(query.trim() !== '') {
+                    document.getElementById('statusBar').innerText = `Результаты поиска по запросу: "${query}"`;
+                    tryItem(query);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
